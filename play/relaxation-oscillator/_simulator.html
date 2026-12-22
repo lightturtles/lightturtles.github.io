@@ -1,0 +1,77 @@
+  <section class="osc-sim" id="{{ include.id }}" aria-label="{{ include.label }}">
+    <div class="post-content">
+      <h2>Simulation</h2>
+      <p>Drag a slider or type a value into its box to re-run the simulation.</p>
+    </div>
+
+    <div class="osc-controls">
+      <label for="{{ include.id }}-ra">\(R_A\) (kΩ)</label>
+      <input type="range" id="{{ include.id }}-ra" data-param="ra" min="0.5" max="10" step="0.1" value="2.2">
+      <input type="number" data-for="ra" min="0.5" max="10" step="0.1" aria-label="R_A in kilohms">
+
+      <label for="{{ include.id }}-v">\(V\) (V)</label>
+      <input type="range" id="{{ include.id }}-v" data-param="v" min="3" max="9" step="0.1" value="5">
+      <input type="number" data-for="v" min="3" max="9" step="0.1" aria-label="Supply voltage in volts">
+
+      <label for="{{ include.id }}-rb">\(R_B\) (kΩ)</label>
+      <input type="range" id="{{ include.id }}-rb" data-param="rb" min="5" max="100" step="0.1" value="33">
+      <input type="number" data-for="rb" min="5" max="100" step="0.1" aria-label="R_B in kilohms">
+
+      <label for="{{ include.id }}-dt">\(\Delta t\) (µs)</label>
+      <input type="range" id="{{ include.id }}-dt" data-param="dt" min="1" max="100" step="1" value="10">
+      <input type="number" data-for="dt" min="1" max="100" step="1" aria-label="Time step in microseconds">
+
+      <label for="{{ include.id }}-c">\(C\) (nF)</label>
+      <input type="range" id="{{ include.id }}-c" data-param="c" min="10" max="500" step="1" value="100">
+      <input type="number" data-for="c" min="10" max="500" step="1" aria-label="C in nanofarads">
+
+      <label for="{{ include.id }}-tend">Duration (ms)</label>
+      <input type="range" id="{{ include.id }}-tend" data-param="tend" min="5" max="100" step="5" value="25">
+      <input type="number" data-for="tend" min="5" max="100" step="5" aria-label="Duration in milliseconds">
+    </div>
+
+    <p class="osc-warn" data-role="warn" hidden>
+      <strong>Δt is too large</strong> compared with the fast recovery time constant
+      R<sub>A</sub>C (<span data-role="warn-tau"></span> µs). The simple stepping method
+      gets inaccurate or unstable here, so try Δt ≤ 0.2 R<sub>A</sub>C.
+    </p>
+
+    <h3 class="osc-plot-title">Collector voltages</h3>
+    <div class="osc-plot" data-plot="collectors"></div>
+    {% if include.node_a %}
+    <h3 class="osc-plot-title">Node A voltages</h3>
+    <div class="osc-plot" data-plot="node-a"></div>
+    {% endif %}
+    <h3 class="osc-plot-title">Base voltages</h3>
+    <div class="osc-plot" data-plot="bases"></div>
+
+    <div class="osc-export">
+      <button type="button" class="btn btn-primary" data-role="dl-csv">Download CSV</button>
+      <button type="button" class="btn btn-ghost" data-png="collectors">Collectors PNG</button>
+      {% if include.node_a %}
+      <button type="button" class="btn btn-ghost" data-png="node-a">Node A PNG</button>
+      {% endif %}
+      <button type="button" class="btn btn-ghost" data-png="bases">Bases PNG</button>
+    </div>
+    <p class="osc-hint">
+      The CSV holds the whole run (time in seconds, voltages in volts,
+      <code>q1</code>/<code>q2</code> as 1 = ON). Each PNG saves that graph as you
+      see it right now, zoom and hidden traces included.
+    </p>
+    <p class="osc-hint">
+      <strong>Plot controls:</strong> drag across a graph to zoom in time, and
+      double-click to zoom back out. Hover to read values, and click a legend
+      entry to hide that trace.
+    </p>
+
+    <div class="post-content">
+      <details class="osc-code">
+        <summary>Show the simulation code (<code>{{ include.fn }}()</code>)</summary>
+{% highlight javascript %}{% include_relative {{ include.code }} %}{% endhighlight %}
+        <p>
+          This is the exact code running the simulation above.
+          <a href="{{ include.code }}" download>Download {{ include.code }}</a>
+        </p>
+      </details>
+    </div>
+  </section>

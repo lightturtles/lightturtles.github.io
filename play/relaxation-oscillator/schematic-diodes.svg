@@ -1,0 +1,77 @@
+<svg viewBox="10 10 520 345" width="100%" style="max-width:520px"
+     xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="16"
+     stroke="currentColor" stroke-width="2" fill="currentColor">
+  <g fill="none">
+    <!-- Supply and ground rails -->
+    <line x1="60" y1="40" x2="480" y2="40"/>
+    <line x1="60" y1="330" x2="480" y2="330"/>
+    <line x1="270" y1="330" x2="270" y2="338"/>
+    <line x1="256" y1="338" x2="284" y2="338"/>
+    <line x1="262" y1="343" x2="278" y2="343"/>
+    <line x1="267" y1="348" x2="273" y2="348"/>
+    <!-- Collector resistors R_C -->
+    <line x1="60" y1="40" x2="60" y2="60"/><polyline points="60,60 68,65 52,75 68,85 52,95 68,105 52,115 60,120"/><line x1="60" y1="120" x2="60" y2="222"/>
+    <line x1="480" y1="40" x2="480" y2="60"/><polyline points="480,60 488,65 472,75 488,85 472,95 488,105 472,115 480,120"/><line x1="480" y1="120" x2="480" y2="222"/>
+    <!-- Capacitor recharge resistors R_A, ending at node A -->
+    <line x1="135" y1="40" x2="135" y2="60"/><polyline points="135,60 143,65 127,75 143,85 127,95 143,105 127,115 135,120"/><line x1="135" y1="120" x2="135" y2="150"/>
+    <line x1="405" y1="40" x2="405" y2="60"/><polyline points="405,60 413,65 397,75 413,85 397,95 413,105 397,115 405,120"/><line x1="405" y1="120" x2="405" y2="190"/>
+    <!-- Base resistors R_B -->
+    <line x1="215" y1="40" x2="215" y2="60"/><polyline points="215,60 223,65 207,75 223,85 207,95 223,105 207,115 215,120"/><line x1="215" y1="120" x2="215" y2="250"/>
+    <line x1="325" y1="40" x2="325" y2="60"/><polyline points="325,60 333,65 317,75 333,85 317,95 333,105 317,115 325,120"/><line x1="325" y1="120" x2="325" y2="250"/>
+    <!-- Diodes: anode at node A, cathode at the collector -->
+    <line x1="60" y1="150" x2="135" y2="150"/>
+    <line x1="89" y1="140" x2="89" y2="160" stroke-width="3"/>
+    <line x1="405" y1="190" x2="480" y2="190"/>
+    <line x1="451" y1="180" x2="451" y2="200" stroke-width="3"/>
+    <!-- Transistors and emitters to ground -->
+    <line x1="215" y1="250" x2="90" y2="250"/>
+    <line x1="90" y1="232" x2="90" y2="268" stroke-width="3"/>
+    <line x1="90" y1="242" x2="60" y2="222"/>
+    <line x1="90" y1="258" x2="60" y2="278"/>
+    <line x1="60" y1="278" x2="60" y2="330"/>
+    <line x1="325" y1="250" x2="450" y2="250"/>
+    <line x1="450" y1="232" x2="450" y2="268" stroke-width="3"/>
+    <line x1="450" y1="242" x2="480" y2="222"/>
+    <line x1="450" y1="258" x2="480" y2="278"/>
+    <line x1="480" y1="278" x2="480" y2="330"/>
+    <!-- Cross-coupling capacitors (wires cross without connecting) -->
+    <line x1="135" y1="150" x2="265" y2="150"/>
+    <line x1="275" y1="150" x2="325" y2="150"/>
+    <line x1="265" y1="138" x2="265" y2="162" stroke-width="3"/>
+    <line x1="275" y1="138" x2="275" y2="162" stroke-width="3"/>
+    <line x1="215" y1="190" x2="265" y2="190"/>
+    <line x1="275" y1="190" x2="405" y2="190"/>
+    <line x1="265" y1="178" x2="265" y2="202" stroke-width="3"/>
+    <line x1="275" y1="178" x2="275" y2="202" stroke-width="3"/>
+  </g>
+  <g stroke="none">
+    <polygon points="105,140 105,160 90,150"/><polygon points="435,180 435,200 450,190"/>
+    <polygon points="66.7,273.5 72,265.2 76.4,271.9"/><polygon points="473.3,273.5 463.6,271.9 468,265.2"/>
+    <circle cx="60" cy="150" r="3.5"/>
+    <circle cx="135" cy="150" r="3.5"/>
+    <circle cx="325" cy="150" r="3.5"/>
+    <circle cx="480" cy="190" r="3.5"/>
+    <circle cx="405" cy="190" r="3.5"/>
+    <circle cx="215" cy="190" r="3.5"/>
+    <circle cx="135" cy="40" r="3.5"/>
+    <circle cx="215" cy="40" r="3.5"/>
+    <circle cx="325" cy="40" r="3.5"/>
+    <circle cx="405" cy="40" r="3.5"/>
+    <circle cx="270" cy="330" r="3.5"/>
+    <text x="270" y="30" text-anchor="middle">+V</text>
+    <text x="46" y="95" text-anchor="end">R<tspan baseline-shift="sub" font-size="12">C</tspan></text>
+    <text x="121" y="95" text-anchor="end">R<tspan baseline-shift="sub" font-size="12">A</tspan></text>
+    <text x="201" y="95" text-anchor="end">R<tspan baseline-shift="sub" font-size="12">B</tspan></text>
+    <text x="339" y="95" text-anchor="start">R<tspan baseline-shift="sub" font-size="12">B</tspan></text>
+    <text x="419" y="95" text-anchor="start">R<tspan baseline-shift="sub" font-size="12">A</tspan></text>
+    <text x="494" y="95" text-anchor="start">R<tspan baseline-shift="sub" font-size="12">C</tspan></text>
+    <text x="97" y="127" text-anchor="middle">D<tspan baseline-shift="sub" font-size="12">1</tspan></text>
+    <text x="443" y="167" text-anchor="middle">D<tspan baseline-shift="sub" font-size="12">2</tspan></text>
+    <text x="270" y="125" text-anchor="middle">C<tspan baseline-shift="sub" font-size="12">1</tspan></text>
+    <text x="270" y="221" text-anchor="middle">C<tspan baseline-shift="sub" font-size="12">2</tspan></text>
+    <text x="135" y="170" text-anchor="middle">A<tspan baseline-shift="sub" font-size="12">1</tspan></text>
+    <text x="405" y="210" text-anchor="middle">A<tspan baseline-shift="sub" font-size="12">2</tspan></text>
+    <text x="100" y="300" text-anchor="middle">Q<tspan baseline-shift="sub" font-size="12">1</tspan></text>
+    <text x="440" y="300" text-anchor="middle">Q<tspan baseline-shift="sub" font-size="12">2</tspan></text>
+  </g>
+</svg>

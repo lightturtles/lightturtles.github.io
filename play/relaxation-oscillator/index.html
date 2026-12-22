@@ -49,79 +49,14 @@ excerpt: >
     </div>
     <figure class="osc-schematic" aria-label="Schematic of the two-transistor astable multivibrator">
       {% include_relative schematic.svg %}
+      <figcaption class="osc-hint">
+        Circuit adapted from
+        <a href="https://www.learnabout-electronics.org/Oscillators/osc41.php">Learn About Electronics</a>.
+      </figcaption>
     </figure>
   </div>
 
-  <section class="osc-sim" aria-label="Simulator">
-    <div class="post-content">
-      <h2>Simulation</h2>
-      <p>Drag a slider or type a value into its box to re-run the simulation.</p>
-    </div>
-
-    <div class="osc-controls">
-      <label for="ra">\(R_A\) (kΩ)</label>
-      <input type="range" id="ra" min="0.5" max="10" step="0.1" value="2.2">
-      <input type="number" data-for="ra" min="0.5" max="10" step="0.1" aria-label="R_A in kilohms">
-
-      <label for="v">\(V\) (V)</label>
-      <input type="range" id="v" min="3" max="15" step="0.1" value="9">
-      <input type="number" data-for="v" min="3" max="15" step="0.1" aria-label="Supply voltage in volts">
-
-      <label for="rb">\(R_B\) (kΩ)</label>
-      <input type="range" id="rb" min="5" max="100" step="0.1" value="33">
-      <input type="number" data-for="rb" min="5" max="100" step="0.1" aria-label="R_B in kilohms">
-
-      <label for="dt">\(\Delta t\) (µs)</label>
-      <input type="range" id="dt" min="1" max="100" step="1" value="10">
-      <input type="number" data-for="dt" min="1" max="100" step="1" aria-label="Time step in microseconds">
-
-      <label for="c">\(C\) (nF)</label>
-      <input type="range" id="c" min="10" max="500" step="1" value="100">
-      <input type="number" data-for="c" min="10" max="500" step="1" aria-label="C in nanofarads">
-
-      <label for="tend">Duration (ms)</label>
-      <input type="range" id="tend" min="5" max="100" step="5" value="25">
-      <input type="number" data-for="tend" min="5" max="100" step="5" aria-label="Duration in milliseconds">
-    </div>
-
-    <p class="osc-warn" id="warn" hidden>
-      <strong>Δt is too large</strong> compared with the fast recovery time constant
-      R<sub>A</sub>C (<span id="warn-tau"></span> µs). The simple stepping method
-      gets inaccurate or unstable here, so try Δt ≤ 0.2 R<sub>A</sub>C.
-    </p>
-
-    <h3 class="osc-plot-title">Collector voltages</h3>
-    <div class="osc-plot" id="plot-collectors"></div>
-    <h3 class="osc-plot-title">Base voltages</h3>
-    <div class="osc-plot" id="plot-bases"></div>
-
-    <div class="osc-export">
-      <button type="button" class="btn btn-primary" id="dl-csv">Download CSV</button>
-      <button type="button" class="btn btn-ghost" id="dl-png-collectors">Collectors PNG</button>
-      <button type="button" class="btn btn-ghost" id="dl-png-bases">Bases PNG</button>
-    </div>
-    <p class="osc-hint">
-      The CSV holds the whole run (time in seconds, voltages in volts,
-      <code>q1</code>/<code>q2</code> as 1 = ON). Each PNG saves that graph as you
-      see it right now, zoom and hidden traces included.
-    </p>
-    <p class="osc-hint">
-      <strong>Plot controls:</strong> drag across a graph to zoom in time, and
-      double-click to zoom back out. Hover to read values, and click a legend
-      entry to hide that trace.
-    </p>
-
-    <div class="post-content">
-      <details class="osc-code">
-        <summary>Show the simulation code (<code>simulate()</code>)</summary>
-{% highlight javascript %}{% include_relative simulate.js %}{% endhighlight %}
-        <p>
-          This is the exact code running the simulation above.
-          <a href="simulate.js" download>Download simulate.js</a>
-        </p>
-      </details>
-    </div>
-  </section>
+  {% include_relative _simulator.html id="osc-basic" label="Simulator" fn="simulate" code="simulate.js" %}
 
   <div class="post-content">
     <h2>Method</h2>
@@ -173,6 +108,50 @@ excerpt: >
     </p>
     \[t_{1/2} \approx 0.7\,R_B C \qquad\Rightarrow\qquad T \approx 1.4\,R_B C\]
 
+    <h2>With Diodes</h2>
+  </div>
+
+  <div class="osc-intro osc-intro-wide">
+    <div class="post-content">
+      <p>
+        In the circuit above, each collector is also one end of a capacitor
+        ("node A"). When a transistor turns OFF, its output can only rise as fast
+        as \(R_A\) recharges that capacitor, which rounds off the front edge of
+        the square wave.
+      </p>
+      <p>Adding a diode and a resistor to each side separates the two jobs:</p>
+      <ul>
+        <li><strong>OFF:</strong> the diode is reverse-biased and disconnects the
+          collector from node A. The new resistor, \(R_C\), pulls the output
+          straight up to \(V\) while \(R_A\) recharges the capacitor on its own.</li>
+        <li><strong>ON:</strong> the diode conducts, so the transistor holds node A
+          one diode drop above its collector: 0.2 V + 0.6 V = 0.8 V.</li>
+      </ul>
+    </div>
+    <figure class="osc-schematic" aria-label="Schematic of the astable multivibrator with an added diode and resistor on each side">
+      {% include_relative schematic-diodes.svg %}
+      <figcaption class="osc-hint">
+        Circuit adapted from
+        <a href="https://www.learnabout-electronics.org/Oscillators/osc41.php">Learn About Electronics</a>.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="post-content">
+    <p>
+      The equations are the same as before, with 0.8 V in place of
+      \(V_{CE,sat}\) as the voltage at node A when a transistor is ON. The
+      collectors get their own expression: \(V_{CE}\) is 0.2 V when ON and \(V\)
+      when OFF. \(R_C\) has no slider because, with ideal switches, it doesn't
+      affect the waveforms. The bases now fall only to about \(-(V - 1.4)\) V, so
+      the half-period is slightly shorter:
+    </p>
+    \[t_{1/2} = R_B C \ln\!\left(\frac{2V - 1.4}{V - 0.6}\right)\]
+  </div>
+
+  {% include_relative _simulator.html id="osc-diodes" label="Simulator with diodes" fn="simulateDiodes" code="simulate-diodes.js" node_a=true %}
+
+  <div class="post-content">
     <h2>References</h2>
     <ul>
       <li><a href="https://www.nutsvolts.com/magazine/article/circuit-simulation-made-easy"><em>Circuit Simulation Made Easy</em></a>, Nuts and Volts: the step-by-step method used here.</li>
@@ -191,8 +170,10 @@ excerpt: >
     gap: 2rem;
     align-items: center;
   }
+  .osc-intro-wide { grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem; }
   .osc-schematic { margin: 0; color: var(--text); }
   .osc-schematic svg { display: block; margin: 0 auto; font-family: var(--font-mono); }
+  .osc-schematic figcaption { text-align: center; }
   .osc-sim { margin: 1rem 0 3rem; }
   .osc-controls {
     display: grid;
@@ -233,11 +214,12 @@ excerpt: >
   .osc-code[open] summary { margin-bottom: 0.75rem; }
   @media (max-width: 700px) {
     .post-page.osc-page { padding-left: 1rem; padding-right: 1rem; }
-    .osc-intro { grid-template-columns: 1fr; }
+    .osc-intro, .osc-intro-wide { grid-template-columns: 1fr; }
     .osc-controls { grid-template-columns: auto 1fr 5rem; }
   }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/uplot@1.6.31/dist/uPlot.iife.min.js"></script>
 <script src="simulate.js?v={{ site.time | date: '%s' }}"></script>
+<script src="simulate-diodes.js?v={{ site.time | date: '%s' }}"></script>
 <script src="sim.js?v={{ site.time | date: '%s' }}"></script>

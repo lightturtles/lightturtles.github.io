@@ -32,7 +32,7 @@ void gpio_isr(void)
 }
 
 // "press_button" serial command
-void press_button(uint8_t argc, char  argv)
+void press_button(uint8_t argc, char ** argv)
 {
     button_was_pressed = true;
 }
